@@ -1,0 +1,49 @@
+Inwestowanie długoterminowe | Value Investing
+
+Najlepiej robić to na giełdzie USA bo tam można było te boty łatwo podłączać tak żeby kupowały realne pieniądze, więc od razu róbmy tam i jak
+przejdziemy na realną kasę to nie trzeba będzie zmieniać GPW -> USA
+
+Plan : 
+
+Zacząć od napisania tego portfela z symulowaną kasą co pewnie będzie dość proste, potem napisać algorytm.
+Następnie napisać skrypt raz na kwartał pobierający dane ze sprawozdań giełdowych / jakiegoś zbioru danych z tymi parametrami.
+Na koniec pobierania danych historycznych (właściwie wystarczą nam tylko ceny akcji raz na kwartał) i przetestowanie algorytmu.
+
+MVP : 
+
+Brief : Tutaj jeszcze nie podejmujemy decyzji kupujemy czy nie tylko patrzymy czy to co budujemy w ogóle ma sens działać. 
+
+Portfel z symulowaną kasą
+Jeden dobry algorytm szacowania wartości spółki (Ja bym spróbował 3-4 najpopularniejszych i wybrał ten który się najlepiej spisuje dla 10 spółek)
+Test na danych historycznych
+Maks 2 - 3 spółki
+Automatyczne pobieranie danych do algorytu oraz jego testowania.
+Sprawdzenie ile dany algorytm zarobiłby przez ostatnie 10 lat i potencjalne zastąpienie go innym
+Ogarnięcie jak mogłoby wyglądać to że bot jest na jakimś serwerze i działa tam nieustannie
+
+Następne kroki:
+
+Brief : Nasz program samodzielnie i automatycznie podejmuje decyzje na podstawie pieniędzy z wirtualnego portfela który mu przekazaliśmy. Wyszukuje najbardziej perspektywiczne spółki, sprzedaje te których już nie potrzebujemy, powinien być w stanie wypracowywać na razie sztuczny zysk
+
+Algorytm sam wybiera spółki w które ma zainwestować
+Odpowiednio balansuje portfel tak by osiągnąć jak najlepszy zysk
+Bot automatycznie podejmuje decyzję o zakupie
+Bot ma podstawowy frontend pokazujący co aktualnie jest w portfelu oraz bilans strat/zysków z ostatnich paru miesięcy
+Można tę apkę odpalić na telefonie i na kompie
+Docker - ogarnąć co to dokładnie jest i z niego skorzystać
+estujemy to na danych historycznych dopóki nie zacznie przynosić zysków
+
+Świetlana przyszłość:
+
+Dojebany frontend, taki jak Marcina z hackathonu albo lepszy, wrzucamy tam agenta AI który przygotowuje raport ze stanu portfela
+Dokładamy Agenta AI który czyta kwartalne sprawozdania firm i na ich podstawie ocenia spółkę jakościowo (Czy ma sensowny,kompetentny zarząd albo czy ma dobrą opinię w mediach itd), by podejmować lepsze decyzje przy zakupach
+Wpierdalamy machine learning, trenujemy to na danych historycznych i porównujemy jego działanie z tradycyjnymi algorytmami
+Przechodzimy na realną kasę, w pełni automatyzujemy proces zakupu i całe działanie aplikacji
+Zrobić mały resarch co inni dorzucili w swoich projektach i zobaczyć czy jeszcze coś do tej listy nie dodać
+Potestować jak zależą wyniki od branży z której jest spółka, może jakoś to
+
+Czat mi pisze coś takiego, to chyba ważne więc wrzucam :
+Używajcie danych od dnia publikacji raportu, a nie od końca kwartału.
+
+
+

@@ -1,0 +1,13 @@
+Na stronie Tiingo jest 5 API
+
+My wybieramy EOD - End of the day : Dokładną cenę akcji z dnia zamknięcia sesji (czyli zamknięcia czasu w ciągu dnia gdzie można handlować na giełdzie)
+
+2 ważne terminy
+Dywidenda - firma dzieli się z jej właścicielami (posiadaczami akcji) zyskiem który wypracowała, będzie istotny
+Podział akcji - czasem firma dzieli akcje np 1 akcja 500 dol -> 4 akcje 125 dol trzeba to uwzględnić
+
+Następnie pobrałem ręcznie w formie .csv supported tickery - identyfikatory spółek i odfiltrowałem po NYSA/NSDAQ (okazuje się że są 2 giełdy w stanach ale dane są dla obu)
+
+Z Wikipedia https://en.wikipedia.org/wiki/List_of_S%26P_500_companies przez EXCEL pobrałem dane z sieci WEB xd tam jest 500 takich dużych spółek, najpierw je pobiorę żeby nam się łatwiej pracowało, bo tam będzie mniej dziwnych rzeczy wszelkiego rodzaju
+
+Ok następnie filtry czyli : Musi być added na giełdę przed 2007 rokiem, musi być aktualnie na giełdzie i nie może być Financial/RealEstates, bo one mają inne raporty. Po tych filtrach zostały 173 spółki, wybrałem z nich 60 losowych.

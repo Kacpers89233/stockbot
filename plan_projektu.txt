@@ -3,27 +3,51 @@ Inwestowanie długoterminowe | Value Investing
 Najlepiej robić to na giełdzie USA bo tam można było te boty łatwo podłączać tak żeby kupowały realne pieniądze, więc od razu róbmy tam i jak
 przejdziemy na realną kasę to nie trzeba będzie zmieniać GPW -> USA
 
-Plan : 
+Działamy profesjonalnie na githubie
 
-Zacząć od napisania tego portfela z symulowaną kasą co pewnie będzie dość proste, potem napisać algorytm.
-Następnie napisać skrypt raz na kwartał pobierający dane ze sprawozdań giełdowych / jakiegoś zbioru danych z tymi parametrami.
-Na koniec pobierania danych historycznych (właściwie wystarczą nam tylko ceny akcji raz na kwartał) i przetestowanie algorytmu.
 
-MVP : 
 
-Brief : Tutaj jeszcze nie podejmujemy decyzji kupujemy czy nie tylko patrzymy czy to co budujemy w ogóle ma sens działać. 
+Plan : 1 - Wstęp(czy ma sens) -> 2 - MVP(czy działa) -> 3 - Świetlana przyszłość (zarabia)
 
-Portfel z symulowaną kasą
-Jeden dobry algorytm szacowania wartości spółki (Ja bym spróbował 3-4 najpopularniejszych i wybrał ten który się najlepiej spisuje dla 10 spółek)
-Test na danych historycznych
-Maks 2 - 3 spółki
-Automatyczne pobieranie danych do algorytu oraz jego testowania.
-Sprawdzenie ile dany algorytm zarobiłby przez ostatnie 10 lat i potencjalne zastąpienie go innym
-Ogarnięcie jak mogłoby wyglądać to że bot jest na jakimś serwerze i działa tam nieustannie
 
-Następne kroki:
 
-Brief : Nasz program samodzielnie i automatycznie podejmuje decyzje na podstawie pieniędzy z wirtualnego portfela który mu przekazaliśmy. Wyszukuje najbardziej perspektywiczne spółki, sprzedaje te których już nie potrzebujemy, powinien być w stanie wypracowywać na razie sztuczny zysk
+Wstęp : 
+
+
+
+Brief : Tutaj jeszcze nie podejmujemy decyzji kupujemy czy nie tylko patrzymy czy to co budujemy w ogóle ma sens działać i identyfikujemy pułapki
+
+1 - Napisanie w Javie portfela - pewnie jedna klasa
+2 - Napisanie 3-4 algorytmów do Value Investingu 
+3 - Pobranie danych historycznych : 10 lub więcej spółek istniejących co najmniej 20 lat i przetestowanie na nich naszych algorytmów
+4 - Napisanie automatycznego pobierania danych z jakiejś platformy - nie musimy na razie pobierać pełnych raportów. Same wskaźniki potrzebne do value investingu wystarczą.
+
+Skąd pobierzemy darmowe dane : 
+Tiingo : Darmowe konto dające ceny akcji z NYSA z ostatnich 30 lat. Udostępnia dane jedynie na użytek prywatny, trzeba o tym pamiętać
+SEC EDGAR : Dane z ostatnich 15 lat dotyczące wszystkich parametrów jakie publikują firmy. Są też raporty z ostatnich 50 lat tylko że w surowej tekstowej formie, którą trzeba by jakimś agentem AI odcyfrować, ale to raczej do kroku numer 3.
+oba źródła wyżej dają też dostęp do darmowych danych 
+
+Jak wygląda cały pipeline
+Wykryto nowy raport na SEC EDGAR → pobranie liczb z EDGAR → pobranie ceny z Tiingo → algorytm wycenia → decyzja: kupić, sprzedać albo nic nie robić
+
+Będziemy korzystać z Mavena
+
+Decyzje i na co na pewno spojrzeć :
+1 - Jak często zdarza się sytuacja że w raporcie brakuje danych
+2 - Ja bym już tu uwzględnił podatek i prowizje, pytanie jak to zrobić	
+3 - Zobaczyć jak się odnosić do Dywidend oraz podziałów akcji
+
+Principals of value investing : 
+1 - Margin of safety
+2 - do not invest in what is highly unpredictable
+3 - Invest only in the companies that are in the capital return moment eventually decline
+4 - Becuase of the fact that those companies ar 100% focused on profit I can use net income as a denominator. Different denominators todifferent moments
+
+MVP:
+
+
+
+Brief : Nasz program samodzielnie i automatycznie podejmuje decyzje na podstawie pieniędzy z wirtualnego portfela który mu przekazaliśmy. Wyszukuje najbardziej perspektywiczne spółki, sprzedaje te których już nie potrzebujemy, powinien być w stanie wypracowywać na razie sztuczny zysk. Działa na telefonie
 
 Algorytm sam wybiera spółki w które ma zainwestować
 Odpowiednio balansuje portfel tak by osiągnąć jak najlepszy zysk
@@ -31,9 +55,13 @@ Bot automatycznie podejmuje decyzję o zakupie
 Bot ma podstawowy frontend pokazujący co aktualnie jest w portfelu oraz bilans strat/zysków z ostatnich paru miesięcy
 Można tę apkę odpalić na telefonie i na kompie
 Docker - ogarnąć co to dokładnie jest i z niego skorzystać
-estujemy to na danych historycznych dopóki nie zacznie przynosić zysków
+Testujemy to na danych historycznych 
 
-Świetlana przyszłość:
+
+
+Świetlana przyszłość: półprofesjonalna aplikacja, w pełni automatyczna do value investingu, działająca na realnych pieniądzach
+
+
 
 Dojebany frontend, taki jak Marcina z hackathonu albo lepszy, wrzucamy tam agenta AI który przygotowuje raport ze stanu portfela
 Dokładamy Agenta AI który czyta kwartalne sprawozdania firm i na ich podstawie ocenia spółkę jakościowo (Czy ma sensowny,kompetentny zarząd albo czy ma dobrą opinię w mediach itd), by podejmować lepsze decyzje przy zakupach

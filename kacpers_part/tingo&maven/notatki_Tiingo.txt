@@ -93,3 +93,10 @@ Jeśli wyskoczy błąd z PKIX lub certificate: to antywirus (np. AVG) skanuje po
 -Djavax.net.ssl.trustStoreType=Windows-ROOT
 
 Limit: darmowe konto ma ograniczoną liczbę zapytań na godzinę, a jedno uruchomienie zużywa 30, więc nie odpalaj programu bez potrzeby.
+
+=========================================================================================
+
+Testy : Na razie 2 testy dla TiingoReader sprawdzające : 
+
+- czy wczytujemy 30 spółek
+- czy tickery wyglądają porządnie

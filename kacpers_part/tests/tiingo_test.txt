@@ -1,0 +1,17 @@
+TiingoReaderTest
+
+Sprawdzają, czy TiingoReader poprawnie wczytuje listę spółek. Nie łączą się z internetem, więc nie potrzebują tokena i nie zużywają limitu Tiingo.
+
+Gdzie są: w src/test/java, w tym samym pakiecie co testowana klasa, czyli stockbot.data. Dzięki temu test widzi TiingoReader bez importu.
+
+Czego używamy: biblioteki JUnit, dopisanej w pom.xml w sekcji dependencies. Ma oznaczenie test, więc nie trafia do gotowego programu.
+
+Co sprawdzamy:
+
+hasThirtyTickers: czy na liście jest 30 spółek. Po zmianie liczby spółek trzeba poprawić liczbę w teście.
+tickersHaveOnlyAllowedCharacters: czy tickery mają tylko duże litery, kropki i myślniki. Jeśli nie, test pokaże, który jest zły.
+
+Jak uruchomić:
+
+Po pobraniu zmian otwórz pom.xml i odśwież Mavena, żeby pobrał JUnit.
+Kliknij zieloną strzałkę na marginesie, obok nazwy klasy TiingoReaderTest. Strzałka na górnym pasku uruchamia to, co jest wybrane obok niej, np. Main, który pobiera dane i zużywa limit.

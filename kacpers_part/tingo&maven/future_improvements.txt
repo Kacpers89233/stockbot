@@ -1,0 +1,4 @@
+Co można na przyszłość poprawić/zoptymalizować w naszym projekcie
+
+1 - Zoptymalizować pobieranie cen akcji -> raz na dzień / rzadziej czyścimy folder data i na nowo wszystko pobieramy
+2 - Napisać kody w Javie pobierające te 30_big_companies

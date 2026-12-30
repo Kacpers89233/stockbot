@@ -6,8 +6,90 @@ My wybieramy EOD - End of the day : Dokładną cenę akcji z dnia zamknięcia se
 Dywidenda - firma dzieli się z jej właścicielami (posiadaczami akcji) zyskiem który wypracowała, będzie istotny
 Podział akcji - czasem firma dzieli akcje np 1 akcja 500 dol -> 4 akcje 125 dol trzeba to uwzględnić
 
+=====================================================================================
+
 Następnie pobrałem ręcznie w formie .csv supported tickery - identyfikatory spółek i odfiltrowałem po NYSA/NSDAQ (okazuje się że są 2 giełdy w stanach ale dane są dla obu)
 
 Z Wikipedia https://en.wikipedia.org/wiki/List_of_S%26P_500_companies przez EXCEL pobrałem dane z sieci WEB xd tam jest 500 takich dużych spółek, najpierw je pobiorę żeby nam się łatwiej pracowało, bo tam będzie mniej dziwnych rzeczy wszelkiego rodzaju
 
-Ok następnie filtry czyli : Musi być added na giełdę przed 2007 rokiem, musi być aktualnie na giełdzie i nie może być Financial/RealEstates, bo one mają inne raporty. Po tych filtrach zostały 173 spółki, wybrałem z nich 60 losowych.
+Ok następnie filtry czyli : Musi być added na giełdę przed 2007 rokiem, musi być aktualnie na giełdzie i nie może być Financial/RealEstates, bo one mają inne raporty. Po tych filtrach zostały 173 spółki, wybrałem z nich 60 losowych. Skorzystałem z supported_tickers żeby sprawdzić na 100% czy te firmy dalej istnieją.
+
+Następnie utworzyłem 3 csvki z uwzględnieniem nałożonych filtrów
+
+======================================================================================
+
+Cały projekt jest teraz w Mavenie.
+
+Ma on następujący układ : foldery 
+.mvn - ustawienia Mavena
+.idea - ustawienia IntelliJ 
+pom.xml - wizytówka projektu, dzięki której Maven wie jak budować,sekcja dependencies - > biblioteki z których korzystamy.
+src -> ogólnie tam jest nasz cały kod
+main/tests -> Główny program i testy
+java/resources -> kod albo inne pliki
+stockbot - tu się zaczyna mój pakiet, czyli wszystkie inne będą się nazywały stockbot.coś.coś
+resources -> pliki które przygotowuję przed uruchomieniem programu a kod tylko je czyta taki wstępne dane
+
+=========================================================================================
+
+TiingoReader: czyta listę spółek z pliku CSV
+
+Ma jedno pole: nazwę pliku, z którego czyta.
+Ma jedną metodę, która zwraca listę tickerów i może rzucić wyjątek.
+
+Jak działa:
+
+Otwiera strumień do pliku z resources. Jeśli pliku nie ma, rzuca wyjątek.
+Pomija nagłówek i czyta plik linia po linii.
+Z każdej linii bierze ticker i dodaje go do listy.
+Zwraca gotową listę.
+
+==========================================================================================
+
+TiingoClient: pobiera ceny jednej spółki z Tiingo i zapisuje je do pliku
+
+Pola: data początkowa, folder data, HttpClient i token.
+Konstruktor dostaje token z zewnątrz, żeby nie było go w kodzie.
+Ma dwie metody: downloadPrices i savePrices.
+
+HttpClient to wbudowane w Javę narzędzie do rozmowy z internetem, taka przeglądarka bez okna. Używa się go w trzech krokach:
+
+HttpRequest: przygotowujemy zapytanie, czyli adres, token w nagłówku i limit czekania 30 sekund. Nic się jeszcze nie wysyła.
+send: wysyłamy zapytanie, a program czeka na odpowiedź.
+HttpResponse: dostajemy odpowiedź, czyli kod statusu (200 = OK) i treść jako tekst.
+
+Jak działa całość:
+
+downloadPrices składa adres dla danej spółki i wysyła zapytanie.
+Sprawdza, czy kod to 200 i czy treść wygląda na CSV. Jeśli nie, rzuca wyjątek.
+Zwraca CSV jako tekst.
+savePrices zapisuje ten tekst do pliku, np. data/CAT.csv.
+
+=======================================================================================
+
+Main:
+
+notatkę, jak poprzednio, dla kolegi, żeby mógł to odtworzyć.
+
+Main: pobiera ceny wszystkich spółek
+
+Odczytuje token ze zmiennej środowiskowej.
+TiingoReader daje listę 30 tickerów.
+Dla każdego tickera TiingoClient pobiera ceny i zapisuje je w folderze data/. Jeśli jedna spółka się nie uda, program wypisuje błąd i idzie dalej.
+
+Tiingo nie pozwala publikować danych, więc data/ nie ma na GitHubie. Każdy pobiera je u siebie, własnym tokenem.
+
+Jak to uruchomić u siebie:
+
+Załóż darmowe konto na tiingo.com i skopiuj swój token z zakładki API.
+W IntelliJ, obok zielonej strzałki, wybierz Edit Configurations... → + → Application.
+Main class: stockbot.data.Main
+Environment variables: TIINGO_TOKEN=twój_token (bez spacji i cudzysłowów). Jeśli nie widzisz pola, włącz je w Modify options.
+Nie zaznaczaj Store as project file i nie wpisuj tokena do kodu, bo trafi na GitHuba.
+Kliknij OK i zieloną strzałkę. Pliki pojawią się w data/.
+
+Jeśli wyskoczy błąd z PKIX lub certificate: to antywirus (np. AVG) skanuje połączenie. W Modify options → Add VM options wklej:
+
+-Djavax.net.ssl.trustStoreType=Windows-ROOT
+
+Limit: darmowe konto ma ograniczoną liczbę zapytań na godzinę, a jedno uruchomienie zużywa 30, więc nie odpalaj programu bez potrzeby.
